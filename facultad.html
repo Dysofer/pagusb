@@ -21,6 +21,15 @@
       <ul class="top-bar-group">
         <li><a href="https://campus.usbco.edu.co/psp/USCS90PR/?cmd=login&languageCd=ESP&" target="_blank" rel="noopener" class="top-bar-badge">ASIS (Autoservicio)</a></li>
         <li><a href="https://aulasvirtuales.usbcali.edu.co/" target="_blank" rel="noopener">Campus Virtual</a></li>
+        <li class="top-bar-dropdown">
+          <button type="button" class="top-bar-dropdown-btn" aria-haspopup="true">
+            Correo Institucional ▾
+          </button>
+          <ul class="top-bar-dropdown-menu">
+            <li><a href="https://login.microsoftonline.com/" target="_blank" rel="noopener">Correo Administrativo</a></li>
+            <li><a href="https://mail.google.com/a/correo.usbcali.edu.co" target="_blank" rel="noopener">Correo Estudiantes</a></li>
+          </ul>
+        </li>
         <li><a href="https://usbcali.edu.co/biblioteca/" target="_blank" rel="noopener">Biblioteca</a></li>
       </ul>
     </div>
@@ -49,15 +58,15 @@
     </div>
   </header>
 
-  <section id="facultad-hero" class="hero-main" style="background: linear-gradient(135deg, #1D1D1B 0%, #111110 100%); padding: 56px 32px; text-align: left;">
+  <section id="facultad-hero" class="hero-main" style="background: linear-gradient(135deg, #1D1D1B 0%, #111110 100%); padding: 56px 32px; text-align: left; min-height: auto; height: auto;">
     <div class="hero-container" style="max-width: 1200px; margin: 0 auto; text-align: left;">
       <div style="margin-bottom: 18px;">
         <a href="facultades.html" class="back-link" style="display: inline-flex; align-items: center; gap: 6px; text-align: left;">← Todas las Facultades</a>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center;">
         <div style="text-align: left;">
-          <h1 id="facultad-titulo" style="text-align: left; margin: 0 0 12px 0;">Facultad</h1>
-          <p id="facultad-descripcion" style="text-align: left; margin: 0;">Descripción de la facultad</p>
+          <h1 id="facultad-titulo" style="text-align: left; margin: 0 0 12px 0; font-size: 2.6rem;">Facultad</h1>
+          <p id="facultad-descripcion" style="text-align: left; margin: 0; font-size: 1.05rem;">Descripción de la facultad</p>
           <div id="facultad-selector" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;"></div>
         </div>
         <div id="facultad-dean-card" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px;"></div>

@@ -63,6 +63,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+main,
+section[id],
+div[id] {
+  scroll-margin-top: 104px;
+}
+
 /* --- TOP BAR --- */
 .top-bar {
   background-color: var(--color-blue-dark);
@@ -329,7 +344,7 @@ nav a:hover, nav a.active {
 }
 
 .nav-dropdown-menu {
-  display: none !important;
+  display: none;
   position: absolute;
   top: 100%;
   left: 0;
@@ -350,7 +365,7 @@ nav a:hover, nav a.active {
 
 .nav-dropdown:hover .nav-dropdown-menu,
 .nav-dropdown:focus-within .nav-dropdown-menu {
-  display: flex !important;
+  display: flex;
 }
 
 .nav-dropdown-menu li {
@@ -517,6 +532,36 @@ nav a:hover, nav a.active {
     url('../img/USB DRON.jpg');
   background-size: cover;
   background-position: center;
+}
+
+/* --- BANNER HOMOGÉNEO PARA SECCIONES SECUNDARIAS (HEURÍSTICA 4) --- */
+.section-banner-usb {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(29, 29, 27, 0.92) 0%, rgba(17, 17, 16, 0.88) 65%, rgba(239, 125, 0, 0.35) 100%),
+    url('../img/USB DRON.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+  padding: 64px 32px;
+  text-align: center;
+  width: 100%;
+  border-bottom: 4px solid var(--color-accent-orange);
+}
+
+.section-banner-usb h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
+}
+
+.section-banner-usb p {
+  font-size: 1.08rem;
+  color: #F8FAFC;
+  max-width: 780px;
+  margin: 0 auto;
 }
 
 .hero-container {
@@ -1143,7 +1188,7 @@ nav a:hover, nav a.active {
   white-space: nowrap;
 }
 
-/* Switcher de Facultades en facultad.html */
+/* Switcher de Facultades / Apoyo Financiero */
 .faculty-switcher-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1517,9 +1562,6 @@ aside {
   box-shadow: 0 8px 24px rgba(0,0,0,0.04);
   margin-bottom: 24px;
   border-top: 5px solid var(--color-accent-orange);
-  position: sticky;
-  top: 96px;
-  align-self: start;
   width: 100%;
 }
 
@@ -1850,26 +1892,17 @@ aside {
   box-shadow: 0 8px 25px rgba(0,0,0,0.15);
   border: 2px solid var(--color-accent-orange);
   white-space: nowrap;
-  display: none;
   opacity: 0;
+  transform: scale(0.92) translateY(6px);
   pointer-events: none;
-  animation: speakAndHide 3.5s ease-in-out forwards;
-}
-
-.pachito-avatar-box:hover ~ .pachito-bubble,
-.pachito-widget:hover .pachito-bubble {
-  display: block !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  transform: scale(1) translateY(0) !important;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-@keyframes speakAndHide {
-  0% { display: block; opacity: 0; transform: scale(0.6) translateY(10px); }
-  15% { display: block; opacity: 1; transform: scale(1) translateY(0); }
-  80% { display: block; opacity: 1; transform: scale(1) translateY(0); }
-  100% { opacity: 0; transform: scale(0.6) translateY(10px); display: none; }
+.pachito-widget:hover .pachito-bubble,
+.pachito-widget:focus-within .pachito-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
 }
 
 .pachito-avatar-box {
@@ -2325,8 +2358,18 @@ footer {
 }
 
 /* ==========================================================================
-   REGLAS RESPONSIVE
+   REGLAS RESPONSIVE Y PREFERENCIAS DE MOVIMIENTO
    ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .partners-carousel-track {
+    animation: none;
+  }
+}
+
 @media (max-width: 1100px) {
   .faculties-showcase-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2347,7 +2390,7 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .main-layout, .programs-section, .impact-section, .program-hero-landing, .campus-highlight, .events-section {
+  .main-layout, .programs-section, .impact-section, .program-hero-landing, .campus-highlight, .events-section, .section-banner-usb {
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
@@ -2365,7 +2408,7 @@ footer {
   .global-search-panel { padding: 16px; }
 
   .section-title { font-size: 1.5rem; }
-  .program-hero-landing h1 { font-size: 1.7rem; }
+  .program-hero-landing h1, .section-banner-usb h1 { font-size: 1.7rem; }
   .hero-main {
     padding: 84px 16px;
     min-height: 500px;

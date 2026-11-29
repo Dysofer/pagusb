@@ -6,6 +6,7 @@
 4. Footer institucional unificado en todas las vistas (Heurística 4)
 5. Asistente Virtual Pachito con escalamiento a asesor humano (Heurística 10)
 6. Iconografía coherente con el mundo real en barra superior, menú y footer (Heurística 2)
+7. Simulador de Beca ICFES / Saber 11 con retroalimentación visible (Heurística 1)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -16,12 +17,24 @@ document.addEventListener("DOMContentLoaded", () => {
   ensureOfficialFooter();
   initGlobalSearchPanel();
   initPachitoChatbot();
+  calculateScholarship();
 });
 
 function isIndexPage() {
   const path = window.location.pathname.toLowerCase();
   const page = path.split("/").pop() || "index.html";
   return page === "" || page === "index.html";
+}
+
+function escapeHtml(str) {
+  const map = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  };
+  return String(str).replace(/[&<>"']/g, (ch) => map[ch]);
 }
 
 function getWorldRealIcons() {
@@ -326,7 +339,8 @@ function initGlobalSearchPanel() {
     { area: "Derecho · Pregrado", title: "Derecho", url: "derecho.html" },
     { area: "Ciencias Humanas · Pregrado", title: "Psicología", url: "psicologia.html" },
     { area: "Ciencias Económicas · Pregrado", title: "Mercadeo y Negocios Internacionales", url: "mercadeo.html" },
-    { area: "Apoyo Financiero", title: "Simulador de Becas Saber 11 (ICFES)", url: "becas.html" },
+    { area: "Apoyo Financiero", title: "Simulador de Becas Saber 11 (ICFES)", url: "admisiones.html" },
+    { area: "Apoyo Financiero", title: "Becas Institucionales USB Cali", url: "becas.html" },
     { area: "Apoyo Financiero", title: "Convenios Institucionales y Cajas de Compensación", url: "convenios.html" },
     { area: "Apoyo Financiero", title: "Opciones de Financiación y Crédito Directo", url: "financiacion.html" },
     { area: "Admisiones", title: "Inscripciones Abiertas y Proceso de Admisión", url: "admisiones.html" },
@@ -389,7 +403,7 @@ function initGlobalSearchPanel() {
     if (matches.length === 0) {
       resultsBox.innerHTML = `
         <div class="global-search-empty">
-          No se encontraron resultados para <strong>"${term}"</strong>. Intenta con otra palabra clave (ej. Multimedia, Empleabilidad, Becas).
+          No se encontraron resultados para <strong>"${escapeHtml(term)}"</strong>. Intenta con otra palabra clave (ej. Multimedia, Empleabilidad, Becas).
         </div>
       `;
       return;
@@ -399,8 +413,8 @@ function initGlobalSearchPanel() {
       .map(
         (item) => `
         <a href="${item.url}" class="global-search-item">
-          <small>${item.area}</small>
-          <strong>${item.title}</strong>
+          <small>${escapeHtml(item.area)}</small>
+          <strong>${escapeHtml(item.title)}</strong>
         </a>
       `
       )
@@ -449,7 +463,7 @@ function initPachitoChatbot() {
       <div class="pachito-chat-window" id="pachito-chat-window" aria-hidden="true">
         <div class="pachito-chat-header" id="pachito-chat-header">
           <div class="pachito-chat-header-info">
-            <div class="pachito-chat-avatar" id="pachito-header-avatar"></div>
+            <div class="pachito-chat-avatar" id="pachito-header-avatar" style="background-image: url('assets/img/pachito.jpg'); background-size: cover; background-position: center;"></div>
             <div>
               <h4 id="pachito-agent-name">Pachito USB</h4>
               <span class="pachito-status" id="pachito-agent-status">● Asistente Virtual en línea</span>
@@ -565,7 +579,7 @@ function initPachitoChatbot() {
     if (e.target.classList.contains("quick-reply-btn")) {
       const topic = e.target.getAttribute("data-topic");
       const label = e.target.textContent;
-      appendMessage(label, "user");
+      appendMessage(escapeHtml(label), "user");
       respondAsBot(topic);
     }
 
@@ -588,7 +602,7 @@ function initPachitoChatbot() {
     const text = chatInput.value.trim();
     if (!text) return;
 
-    appendMessage(text, "user");
+    appendMessage(escapeHtml(text), "user");
     chatInput.value = "";
 
     if (humanConnected) {
@@ -701,3 +715,53 @@ function initPachitoChatbot() {
     chatBody.scrollTop = chatBody.scrollHeight;
   }
 }
+
+/* --------------------------------------------------------------------------
+7. SIMULADOR DE BECA ICFES / SABER 11 (ADMISIONES - HEURÍSTICA 1)
+   -------------------------------------------------------------------------- */
+function calculateScholarship() {
+  const scoreInput = document.getElementById("icfes-score");
+  const facultySelect = document.getElementById("faculty-select");
+  const resultEl = document.getElementById("scholarship-result");
+  const descEl = document.getElementById("scholarship-desc");
+
+  if (!scoreInput || !resultEl || !descEl) return;
+
+  const raw = scoreInput.value.trim();
+  if (raw === "") {
+    resultEl.textContent = "0%";
+    descEl.textContent = "Ingresa un puntaje igual o superior a 290 puntos para calcular tus beneficios.";
+    return;
+  }
+
+  const score = Number(raw);
+  if (Number.isNaN(score) || score < 0 || score > 500) {
+    resultEl.textContent = "—";
+    descEl.textContent = "Ingresa un puntaje global válido entre 0 y 500 puntos.";
+    return;
+  }
+
+  const facultyName =
+    facultySelect && facultySelect.selectedOptions[0]
+      ? facultySelect.selectedOptions[0].textContent
+      : "el programa seleccionado";
+
+  let pct = "0%";
+  let detail = `Con ${score} puntos no aplica descuento automático por Saber 11 en ${facultyName}; puedes revisar financiación o convenios en Apoyo Financiero.`;
+
+  if (score >= 380) {
+    pct = "50%";
+    detail = `Estimación referencial del 50% en matrícula inicial para ${facultyName} por alto puntaje Saber 11 (${score} pts), sujeta a verificación de admisiones.`;
+  } else if (score >= 340) {
+    pct = "30%";
+    detail = `Estimación referencial del 30% en matrícula inicial para ${facultyName} (${score} pts), sujeta a disponibilidad y condiciones vigentes.`;
+  } else if (score >= 290) {
+    pct = "20%";
+    detail = `Estimación referencial del 20% en matrícula inicial para ${facultyName} (${score} pts), sujeta a disponibilidad y condiciones vigentes.`;
+  }
+
+  resultEl.textContent = pct;
+  descEl.textContent = detail;
+}
+
+window.calculateScholarship = calculateScholarship;

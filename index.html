@@ -24,7 +24,7 @@
       <ul class="top-bar-group">
         <li><a href="https://campus.usbco.edu.co/psp/USCS90PR/?cmd=login&languageCd=ESP&" target="_blank" rel="noopener" class="top-bar-badge">ASIS (Autoservicio)</a></li>
         <li><a href="https://aulasvirtuales.usbcali.edu.co/" target="_blank" rel="noopener">Campus Virtual</a></li>
-        
+
         <!-- DROPDOWN CORREO INSTITUCIONAL -->
         <li class="top-bar-dropdown">
           <button type="button" class="top-bar-dropdown-btn" aria-haspopup="true">
@@ -45,7 +45,7 @@
   <header>
     <div class="header-container">
       <a href="index.html"><img src="assets/img/logo-nav-dark.png" alt="USB Cali" class="logo-img"></a>
-      <nav>
+      <nav aria-label="Navegación principal">
         <ul>
           <li class="nav-dropdown">
             <a href="becas.html" class="nav-dropdown-btn">Apoyo Financiero ▾</a>
@@ -388,7 +388,7 @@
     <div class="pachito-bubble">¡Hola! ¿Necesitas ayuda? Haz clic aquí</div>
     <div class="pachito-avatar-box"></div>
   </div>
-  
+
   <!-- FOOTER OFICIAL ESTILO PÁGINA PRINCIPAL USB CALI -->
   <footer>
     <div class="footer-top-row">
@@ -534,16 +534,18 @@
 
   <script src="assets/js/main.js"></script>
   <script>
+    let partnersOffsetX = 0;
     function movePartnersCarousel(direction) {
       const track = document.getElementById('partners-track');
       if (!track) return;
       track.style.animation = 'none';
-      const currentTransform = new WebKitCSSMatrix(window.getComputedStyle(track).transform).m41;
-      const step = 260;
-      let nextX = currentTransform + (direction * -step);
-      if (nextX < -1200) nextX = 0;
-      if (nextX > 0) nextX = -1000;
-      track.style.transform = `translateX(${nextX}px)`;
+      track.style.transition = 'transform 0.3s ease';
+      const step = 240;
+      const halfWidth = Math.max(track.scrollWidth / 2, step);
+      partnersOffsetX += direction * -step;
+      if (partnersOffsetX < -halfWidth) partnersOffsetX = 0;
+      if (partnersOffsetX > 0) partnersOffsetX = -halfWidth + step;
+      track.style.transform = `translateX(${partnersOffsetX}px)`;
     }
   </script>
 </body>
