@@ -258,18 +258,18 @@ function ensureOfficialFooter() {
     <div class="footer-container">
       <div class="footer-col">
         <h4>Accesos directos</h4>
-        <a href="https://usbcali.edu.co/" target="_blank" rel="noopener"><span class="footer-icon">${icons.laptop}</span> HUB CTeI</a>
+        <a href="https://hubctei.usbcali.edu.co/" target="_blank" rel="noopener"><span class="footer-icon">${icons.laptop}</span> HUB CTeI</a>
         <a href="https://campus.usbco.edu.co/psp/USCS90PR/?cmd=login&languageCd=ESP&" target="_blank" rel="noopener"><span class="footer-icon">${icons.userBox}</span> ASIS - Autoservicio</a>
         <a href="https://usbcali.edu.co/biblioteca/" target="_blank" rel="noopener"><span class="footer-icon">${icons.book}</span> Biblioteca</a>
         <a href="https://aulasvirtuales.usbcali.edu.co/" target="_blank" rel="noopener"><span class="footer-icon">${icons.laptop}</span> Aulas Virtuales</a>
         <a href="https://mail.google.com/a/correo.usbcali.edu.co" target="_blank" rel="noopener"><span class="footer-icon">${icons.mail}</span> Correo estudiantes</a>
         <a href="https://login.microsoftonline.com/" target="_blank" rel="noopener"><span class="footer-icon">${icons.mail}</span> Correo administrativo</a>
         <a href="https://usbcali.edu.co/directorio/" target="_blank" rel="noopener"><span class="footer-icon">${icons.directory}</span> Directorio</a>
-        <a href="https://usbcali.edu.co/intranet/" target="_blank" rel="noopener"><span class="footer-icon">${icons.sitemap}</span> Intranet</a>
+        <a href="https://usbcali.sharepoint.com/sites/intranet/" target="_blank" rel="noopener"><span class="footer-icon">${icons.sitemap}</span> Intranet</a>
         <a href="https://editorialbonaventuriana.usb.edu.co/" target="_blank" rel="noopener"><span class="footer-icon">${icons.book}</span> Editorial</a>
         <a href="https://usbcali.edu.co/consultorio-juridico/" target="_blank" rel="noopener"><span class="footer-icon">${icons.userBox}</span> Consultorio Jurídico</a>
-        <a href="https://usbcali.edu.co/" target="_blank" rel="noopener"><span class="footer-icon">${icons.laptop}</span> RadioMedia USB</a>
-        <a href="https://usbcali.edu.co/trabaja-con-nosotros/" target="_blank" rel="noopener"><span class="footer-icon">${icons.userBox}</span> Trabaja con nosotros</a>
+        <a href="https://radiomediausb.com/" target="_blank" rel="noopener"><span class="footer-icon">${icons.laptop}</span> RadioMedia USB</a>
+        <a href="https://fa-ewdp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/es/sites/Portal-USB" target="_blank" rel="noopener"><span class="footer-icon">${icons.userBox}</span> Trabaja con nosotros</a>
       </div>
 
       <div class="footer-col">

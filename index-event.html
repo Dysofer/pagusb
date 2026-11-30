@@ -6,7 +6,7 @@
   <title>Open Day & Eventos de Admisión | USB Cali</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -16,15 +16,26 @@
     <div class="top-bar-container">
       <ul class="top-bar-group">
         <li><strong style="color: #FFF;">Portales:</strong></li>
-        <li><a href="https://usbcali.edu.co/programas/?Sfacultad=all&Stipo_programa=pregrado&search=" target="_blank">Aspirantes</a></li>
-        <li><a href="https://usbcali.edu.co/estudiantes/" target="_blank">Estudiantes</a></li>
-        <li><a href="https://usbcali.edu.co/egresados/" target="_blank">Egresados</a></li>
+        <li><a href="https://usbcali.edu.co/programas/?Sfacultad=all&Stipo_programa=pregrado&search=" target="_blank" rel="noopener">Aspirantes</a></li>
+        <li><a href="https://usbcali.edu.co/estudiantes/" target="_blank" rel="noopener">Estudiantes</a></li>
+        <li><a href="https://usbcali.edu.co/egresados/" target="_blank" rel="noopener">Egresados</a></li>
       </ul>
 
       <ul class="top-bar-group">
-        <li><a href="https://campus.usbco.edu.co/psp/USCS90PR/?cmd=login&languageCd=ESP&" target="_blank" class="top-bar-badge">ASIS (Autoservicio)</a></li>
-        <li><a href="https://aulasvirtuales.usbcali.edu.co/" target="_blank">Campus Virtual</a></li>
-        <li><a href="https://usbcali.edu.co/biblioteca/" target="_blank">Biblioteca</a></li>
+        <li><a href="https://campus.usbco.edu.co/psp/USCS90PR/?cmd=login&languageCd=ESP&" target="_blank" rel="noopener" class="top-bar-badge">ASIS (Autoservicio)</a></li>
+        <li><a href="https://aulasvirtuales.usbcali.edu.co/" target="_blank" rel="noopener">Campus Virtual</a></li>
+
+        <li class="top-bar-dropdown">
+          <button type="button" class="top-bar-dropdown-btn" aria-haspopup="true">
+            Correo Institucional ▾
+          </button>
+          <ul class="top-bar-dropdown-menu">
+            <li><a href="https://login.microsoftonline.com/" target="_blank" rel="noopener">Correo Administrativo</a></li>
+            <li><a href="https://mail.google.com/a/correo.usbcali.edu.co" target="_blank" rel="noopener">Correo Estudiantes</a></li>
+          </ul>
+        </li>
+
+        <li><a href="https://usbcali.edu.co/biblioteca/" target="_blank" rel="noopener">Biblioteca</a></li>
       </ul>
     </div>
   </div>
@@ -33,16 +44,31 @@
   <header>
     <div class="header-container">
       <a href="index.html"><img src="assets/img/logo-nav-dark.png" alt="USB Cali" class="logo-img"></a>
-      <nav>
+      <nav aria-label="Navegación principal">
         <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="index.html#impacto">Impacto Real</a></li>
-          <li><a href="ingenieria-multimedia.html">Programas</a></li>
+          <li class="nav-dropdown">
+            <a href="becas.html" class="nav-dropdown-btn">Apoyo Financiero ▾</a>
+            <ul class="nav-dropdown-menu">
+              <li><a href="becas.html">Becas</a></li>
+              <li><a href="convenios.html">Convenios</a></li>
+              <li><a href="financiacion.html">Opciones de Financiación</a></li>
+            </ul>
+          </li>
+          <li><a href="impacto-real.html">Impacto Real</a></li>
+          <li><a href="facultades.html">Facultades</a></li>
           <li><a href="vida-universitaria.html">Vida Universitaria</a></li>
           <li><a href="admisiones.html" class="active">Admisiones</a></li>
         </ul>
       </nav>
-      <a href="admisiones.html" class="btn-primary">Inscríbete Hoy</a>
+      <div class="header-actions">
+        <button type="button" class="header-search-trigger" id="toggle-global-search" aria-label="Buscar en el portal" title="Buscador rápido">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="admisiones.html" class="btn-primary">Inscríbete Hoy</a>
+      </div>
     </div>
   </header>
 
@@ -53,7 +79,7 @@
       <h1>Open Day Presencial & Virtual USB Cali</h1>
       <p>Aprovecha los incentivos exclusivos de matrícula por asistir al Open Day presencial o virtual.</p>
 
-      <a href="admisiones.html" class="btn-primary" style="font-size: 1.1rem; padding: 14px 32px;">Calcular Mi Porcentaje de Beca ICFES &rarr;</a>
+      <a href="admisiones.html" class="btn-primary" style="font-size: 1.1rem; padding: 14px 32px;">Calcular Mi Porcentaje de Beca ICFES →</a>
     </div>
   </section>
 
@@ -73,7 +99,7 @@
               <h4>Open Day & Tour Guiado en Pance</h4>
               <p>Recorre los laboratorios de Multimedia, Salas de Audiencias de Derecho y el Complejo Acuático.</p>
             </div>
-            <a href="admisiones.html" class="btn-primary" style="display: block; text-align: center; margin-top: 16px;">Inscribirme Gratis</a>
+            <a href="admisiones.html#solicitud" class="btn-primary" style="display: block; text-align: center; margin-top: 16px;">Inscribirme Gratis</a>
           </div>
         </div>
 
@@ -99,89 +125,129 @@
               <h4>Bootcamp Vivencial de Carreras</h4>
               <p>Clase magistral interactiva en los laboratorios reales del programa de tu elección.</p>
             </div>
-            <a href="admisiones.html" class="btn-primary" style="display: block; text-align: center; margin-top: 16px;">Reservar Cupo Taller</a>
+            <a href="admisiones.html#solicitud" class="btn-primary" style="display: block; text-align: center; margin-top: 16px;">Reservar Cupo Taller</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAMAS DESTACADOS -->
-  <main class="programs-section">
-    <h2 class="section-title">Carreras Disponibles para Inscripción Hoy</h2>
-    <p class="section-subtitle">Selecciona el programa de tu interés para conocer su plan de estudios acreditado:</p>
-
-    <div class="programs-grid">
-      <!-- Multimedia -->
-      <div class="program-card">
-        <div>
-          <span class="card-faculty-tag tag-multimedia">Ingeniería</span>
-          <h3>Ingeniería Multimedia</h3>
-          <p>Videojuegos, realidad virtual (VR), animación 3D y software interactivo con sello ABET.</p>
-        </div>
-        <a href="ingenieria-multimedia.html" class="btn-card" style="color: var(--faculty-multimedia);">Ver Programa &rarr;</a>
+  <!-- FACULTADES CON FOTOS E ICONOGRAFÍA -->
+  <main class="programs-section" id="facultades">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
+      <div>
+        <h2 class="section-title" style="margin-bottom: 6px; text-align: left;">Nuestras Facultades</h2>
+        <p class="section-subtitle" style="margin-bottom: 0; text-align: left;">Selecciona una facultad para explorar sus programas oficiales de <strong>Pregrado</strong> y <strong>Posgrado</strong> con plan de estudios:</p>
       </div>
+      <a href="facultades.html" class="btn-primary">Ver Todas las Facultades →</a>
+    </div>
 
-      <!-- Derecho -->
-      <div class="program-card">
-        <div>
-          <span class="card-faculty-tag tag-derecho">Derecho & C. Políticas</span>
-          <h3>Derecho</h3>
-          <p>Litigio estratégico, mediación de conflictos y consultorio jurídico acreditado.</p>
+    <div class="faculties-showcase-grid">
+      <!-- 1. Arquitectura, Arte y Diseño -->
+      <a href="facultad.html?id=arquitectura" class="faculty-strip-card" style="--strip-color: #D9531E;">
+        <div class="faculty-strip-media">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt="Facultad de Arquitectura, Arte y Diseño" loading="lazy">
+          <span class="faculty-level-pill">Pregrado y Posgrado</span>
+          <span class="faculty-icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </span>
         </div>
-        <a href="derecho.html" class="btn-card" style="color: var(--faculty-derecho);">Ver Programa &rarr;</a>
-      </div>
+        <div class="faculty-strip-body">
+          <div>
+            <small>Facultad de</small>
+            <h3>Arquitectura, Arte y Diseño</h3>
+            <p>Arquitectura, Diseño de Vestuario y Maestrías en diseño sostenible y territorio.</p>
+          </div>
+          <span class="faculty-strip-cta">Explorar Facultad →</span>
+        </div>
+      </a>
 
-      <!-- Psicología -->
-      <div class="program-card">
-        <div>
-          <span class="card-faculty-tag tag-psicologia">Ciencias Humanas</span>
-          <h3>Psicología</h3>
-          <p>Salud mental, psicología clínica, organizacional y laboratorio de neuropsicología.</p>
+      <!-- 2. Ciencias Económicas -->
+      <a href="facultad.html?id=economicas" class="faculty-strip-card" style="--strip-color: #008751;">
+        <div class="faculty-strip-media">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Facultad de Ciencias Económicas" loading="lazy">
+          <span class="faculty-level-pill">Pregrado y Posgrado</span>
+          <span class="faculty-icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </span>
         </div>
-        <a href="psicologia.html" class="btn-card" style="color: var(--faculty-psicologia);">Ver Programa &rarr;</a>
-      </div>
+        <div class="faculty-strip-body">
+          <div>
+            <small>Facultad de</small>
+            <h3>Ciencias Económicas</h3>
+            <p>Mercadeo y Negocios Internacionales, Administración, Contaduría y Alta Gerencia.</p>
+          </div>
+          <span class="faculty-strip-cta">Explorar Facultad →</span>
+        </div>
+      </a>
 
-      <!-- Mercadeo -->
-      <div class="program-card">
-        <div>
-          <span class="card-faculty-tag tag-mercadeo">Ciencias Económicas</span>
-          <h3>Mercadeo y Negocios</h3>
-          <p>Marketing digital, comercio exterior, neuromarketing y analítica de datos globales.</p>
+      <!-- 3. Ciencias Humanas y Sociales -->
+      <a href="facultad.html?id=humanas" class="faculty-strip-card" style="--strip-color: #00829B;">
+        <div class="faculty-strip-media">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Facultad de Ciencias Humanas y Sociales" loading="lazy">
+          <span class="faculty-level-pill">Pregrado y Posgrado</span>
+          <span class="faculty-icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </span>
         </div>
-        <a href="mercadeo.html" class="btn-card" style="color: var(--faculty-mercadeo);">Ver Programa &rarr;</a>
-      </div>
+        <div class="faculty-strip-body">
+          <div>
+            <small>Facultad de</small>
+            <h3>Ciencias Humanas y Sociales</h3>
+            <p>Psicología, Licenciaturas, Psicología Clínica y Maestrías en Educación y Desarrollo.</p>
+          </div>
+          <span class="faculty-strip-cta">Explorar Facultad →</span>
+        </div>
+      </a>
+
+      <!-- 4. Derecho y Ciencias Políticas -->
+      <a href="facultad.html?id=derecho" class="faculty-strip-card" style="--strip-color: #EF7D00;">
+        <div class="faculty-strip-media">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80" alt="Facultad de Derecho y Ciencias Políticas" loading="lazy">
+          <span class="faculty-level-pill">Pregrado y Posgrado</span>
+          <span class="faculty-icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </span>
+        </div>
+        <div class="faculty-strip-body">
+          <div>
+            <small>Facultad de</small>
+            <h3>Derecho y Ciencias Políticas</h3>
+            <p>Derecho, Gobierno y Relaciones Internacionales, Especializaciones y Maestría en Derecho.</p>
+          </div>
+          <span class="faculty-strip-cta">Explorar Facultad →</span>
+        </div>
+      </a>
+
+      <!-- 5. Ingeniería -->
+      <a href="facultad.html?id=ingenieria" class="faculty-strip-card" style="--strip-color: #7A1C79;">
+        <div class="faculty-strip-media">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80" alt="Facultad de Ingeniería" loading="lazy">
+          <span class="faculty-level-pill">Pregrado y Posgrado</span>
+          <span class="faculty-icon-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </span>
+        </div>
+        <div class="faculty-strip-body">
+          <div>
+            <small>Facultad de</small>
+            <h3>Ingeniería</h3>
+            <p>Ingeniería Multimedia (ABET), Sistemas, Electrónica, Industrial y Posgrados Tech.</p>
+          </div>
+          <span class="faculty-strip-cta">Explorar Facultad →</span>
+        </div>
+      </a>
     </div>
   </main>
 
-  <div class="pachito-widget" onclick="window.location.href='admisiones.html'">
+  <!-- WIDGET PACHITO -->
+  <div class="pachito-widget" title="Chatear con Pachito">
     <div class="pachito-bubble">¿Dudas sobre el Open Day? ¡Pachito te guía!</div>
     <div class="pachito-avatar-box"></div>
   </div>
 
-  <footer>
-    <div class="footer-container">
-      <div class="footer-col">
-        <h4>USB Cali</h4>
-        <p>Cra. 122 #6-65, Barrio Pance, Cali, Valle del Cauca.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Portales y Servicios</h4>
-        <a href="https://campus.usbco.edu.co/psp/USCS90PR/?cmd=login&languageCd=ESP&">Portal ASIS</a>
-        <a href="https://aulasvirtuales.usbcali.edu.co/">Campus Virtual</a>
-      </div>
-      <div class="footer-col">
-        <h4>Admisiones</h4>
-        <a href="admisiones.html">Simulador de Becas ICFES</a>
-        <a href="admisiones.html">Inscripciones Abiertas</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contacto</h4>
-        <p>PBX: +57 (602) 488 2222</p>
-      </div>
-    </div>
-    <div class="copyright">&copy; 2026 Universidad de San Buenaventura Cali. Todos los derechos reservados.</div>
-  </footer>
+  <!-- FOOTER UNIFICADO -->
+  <footer></footer>
 
   <script src="assets/js/main.js"></script>
 </body>
