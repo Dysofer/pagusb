@@ -74,7 +74,17 @@ function getWorldRealIcons() {
     spark:
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path></svg>',
     checkCircle:
-      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>'
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>',
+    architecture:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
+    economics:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>',
+    humanSciences:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+    law:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+    engineering:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>'
   };
 }
 
@@ -233,6 +243,26 @@ function ensureOfficialFooter() {
     if (existingLogo) {
       existingLogo.src = "assets/img/logo-nav-white.png";
     }
+
+    const icons = getWorldRealIcons();
+    const facultyIcons = {
+      arquitectura: icons.architecture,
+      economicas: icons.economics,
+      humanas: icons.humanSciences,
+      derecho: icons.law,
+      ingenieria: icons.engineering
+    };
+
+    footer.querySelectorAll('.footer-col a[href*="facultad.html?id="]').forEach((link) => {
+      if (link.querySelector(".footer-icon")) return;
+      const facultyId = new URL(link.href, window.location.href).searchParams.get("id");
+      const iconSvg = facultyIcons[facultyId];
+      if (!iconSvg) return;
+      const icon = document.createElement("span");
+      icon.className = "footer-icon";
+      icon.innerHTML = iconSvg;
+      link.insertBefore(icon, link.firstChild);
+    });
     return;
   }
 
@@ -274,11 +304,11 @@ function ensureOfficialFooter() {
 
       <div class="footer-col">
         <h4>Facultades</h4>
-        <a href="facultad.html?id=arquitectura"><span class="footer-icon">${icons.graduationCap}</span> Arquitectura, Arte y Diseño</a>
-        <a href="facultad.html?id=economicas"><span class="footer-icon">${icons.graduationCap}</span> Ciencias Económicas</a>
-        <a href="facultad.html?id=derecho"><span class="footer-icon">${icons.graduationCap}</span> Derecho y Ciencias Políticas</a>
-        <a href="facultad.html?id=humanas"><span class="footer-icon">${icons.graduationCap}</span> Ciencias Humanas y Sociales</a>
-        <a href="facultad.html?id=ingenieria"><span class="footer-icon">${icons.graduationCap}</span> Ingeniería</a>
+        <a href="facultad.html?id=arquitectura"><span class="footer-icon">${icons.architecture}</span> Arquitectura, Arte y Diseño</a>
+        <a href="facultad.html?id=economicas"><span class="footer-icon">${icons.economics}</span> Ciencias Económicas</a>
+        <a href="facultad.html?id=derecho"><span class="footer-icon">${icons.law}</span> Derecho y Ciencias Políticas</a>
+        <a href="facultad.html?id=humanas"><span class="footer-icon">${icons.humanSciences}</span> Ciencias Humanas y Sociales</a>
+        <a href="facultad.html?id=ingenieria"><span class="footer-icon">${icons.engineering}</span> Ingeniería</a>
       </div>
 
       <div class="footer-col">
