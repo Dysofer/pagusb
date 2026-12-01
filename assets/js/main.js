@@ -287,7 +287,7 @@ function ensureOfficialFooter() {
         <a href="https://wa.me/573102334941" target="_blank" rel="noopener"><span class="footer-icon">${icons.whatsapp}</span> +57 3102334941</a>
         <p><span class="footer-icon">${icons.phone}</span> PBX 602 488 22 22</p>
         <a href="mailto:informacion@usbcali.edu.co"><span class="footer-icon">${icons.mail}</span> informacion@usbcali.edu.co</a>
-        <a href="https://usbcali.edu.co/pqrs/" target="_blank" rel="noopener"><span class="footer-icon">${icons.chat}</span> PQRS</a>
+        <a href="https://apolox.usbcali.edu.co/PQR/Principal?action=CmdObtieneDatosInicio#nbb" target="_blank" rel="noopener"><span class="footer-icon">${icons.chat}</span> PQRS</a>
       </div>
 
       <div class="footer-col footer-legal-text">
